@@ -1,12 +1,18 @@
 class Solution {
-    public void reverseString(char[] s) {
-        int f = 0 , l = s.length-1 ;
-        while(f < l){
-            char temp = s[f];
-            s[f] = s[l];
-            s[l] = temp ;
-            f+=1;
-            l-=1;
+
+    public void rV(char[] s, int move,int n){
+        if(move >= (n/2)) return;
+        else{
+            char temp = s[move];
+            s[move] = s[n-move-1];
+            s[n-move-1] = temp ;
+            move++;
+            rV(s,move,n);
         }
+    }
+
+    public void reverseString(char[] s) {
+        int n = s.length;
+        rV(s,0,n);
     }
 }
