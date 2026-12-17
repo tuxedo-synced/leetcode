@@ -1,6 +1,6 @@
 class Solution {
     public int romanToInt(String s) {
-        HashMap<Character , Integer> hm = new HashMap<>();
+        Map<Character,Integer> hm = new HashMap<>();
         hm.put('I',1);
         hm.put('V',5);
         hm.put('X',10);
@@ -8,19 +8,16 @@ class Solution {
         hm.put('C',100);
         hm.put('D',500);
         hm.put('M',1000);
+        int n = s.length();
+        int j ;
         int ans = 0 ;
-        int i = 0 ;
-        while(i < s.length()){
-            int present = hm.get(s.charAt(i));
-            int future = 0;
-            if(i+1 < s.length()) future = hm.get(s.charAt(i+1));
-            if( present < future){
-                ans+=(future - present);
-                i+=2;
-            }else{
-                ans+=present;
-                i+=1;
+        for(int i = 0 ; i < n ; i++){
+            j = i + 1 ;
+            if(j < n && hm.get(s.charAt(i)) < hm.get(s.charAt(j))){
+                ans+=(hm.get(s.charAt(j)) - hm.get(s.charAt(i)));
+                i++;
             }
+            else ans+=hm.get(s.charAt(i));
         }
         return ans ;
     }
