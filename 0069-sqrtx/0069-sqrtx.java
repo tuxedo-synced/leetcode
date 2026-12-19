@@ -1,12 +1,13 @@
 class Solution {
     public int mySqrt(int x) {
-        if (x < 2) return x;
-        long x0 = x;
-        while (x0 > x / x0) {
-            x0 = (x0 + x / x0) / 2;
+        int lb = 0 ;
+        int hb = x ; 
+        while(lb <= hb){
+            int mid = lb + (hb-lb)/2 ;
+            if((long) mid*mid > x) hb = mid - 1 ;
+            else if((long) mid*mid < x) lb = mid + 1 ;
+            else return mid ;
         }
-        return (int) x0;
+        return hb ;
     }
 }
-
-/* Babylonian (Heron’s) Method -> x(n+1) = (x(n) + N / x(n)) / 2 , to calc (N)*0.5 */
