@@ -1,35 +1,26 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
-        int low = 0, high = nums.length - 1;
         int[] ans = new int[2];
-        int start = -1;
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
-            if (nums[mid] > target) {
-                high = mid - 1;
-            } else if (nums[mid] < target) {
-                low = mid + 1;
-            } else {
-                start = mid;
-                break;
-            }
+        Arrays.fill(ans,-1);
+        int n = nums.length ;
+        int lb = 0 ;
+        int ub = n - 1;
+        while(lb < ub){
+            int mid = lb + (ub - lb)/2 ;
+            if(nums[mid] > target) ub = mid - 1 ;
+            else if(nums[mid] < target) lb = mid + 1 ;
+            else ub = mid ;
         }
-        while (start > 0 && start != -1) {
-            if (nums[start - 1] != nums[start])
-                break;
-            start--;
+        if(lb < n && nums[lb] == target) ans[0] = lb ; // or ub 
+        lb = 0 ;
+        ub = n - 1;
+        while(lb < ub){
+            int mid = lb + (ub - lb + 1)/2 ;
+            if(nums[mid] > target) ub = mid - 1 ;
+            else if(nums[mid] < target) lb = mid + 1 ;
+            else lb = mid ;
         }
-        if (start == -1) {
-            ans[0] = -1;
-            ans[1] = -1;
-        } else {
-            ans[0] = start;
-            while (start < nums.length - 1 && nums[start + 1] == target) {
-                start++;
-            }
-
-            ans[1] = start;
-        }
+        if(lb < n && nums[lb] == target) ans[1] = lb ; // or ub    
         return ans;
     }
 }
